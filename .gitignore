@@ -1,0 +1,42 @@
+# Python & Virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Node & Frontend
+node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/playwright-report/
+frontend/test-results/
+*.tsbuildinfo
+
+# Environments & Secrets
+.env
+.env.*
+!.env.example
+
+# Local SQLite / Uploads / Temp
+*.db
+*.sqlite
+*.sqlite3
+backend/uploads/
+uploads/
+logs/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
