@@ -11,6 +11,7 @@ from app.api.v1 import (
     files,
     finance,
     health,
+    inspections,
     maintenance,
     notifications,
     organizations,
@@ -19,6 +20,7 @@ from app.api.v1 import (
     search,
     structure,
     users,
+    warranties,
 )
 
 api_router = APIRouter()
@@ -32,6 +34,8 @@ api_router.include_router(asset_codes.router)
 api_router.include_router(maintenance.router)
 api_router.include_router(procurement.router)
 api_router.include_router(finance.router)
+api_router.include_router(warranties.router)
+api_router.include_router(inspections.router)
 api_router.include_router(analytics.router)
 api_router.include_router(reports.router)
 api_router.include_router(search.router)
