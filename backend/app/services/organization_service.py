@@ -1,6 +1,7 @@
 """Organization CRUD and settings service."""
 
 import uuid
+from typing import Any, cast
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -23,7 +24,10 @@ def list_organizations(
     if search:
         pattern = f"%{search.strip()}%"
         stmt = stmt.where(Organization.name.ilike(pattern) | Organization.slug.ilike(pattern))
-    return paginate_scalars(db, stmt, page=page, page_size=page_size)
+    return cast(
+        tuple[list[Organization], int],
+        paginate_scalars(db, cast(Any, stmt), page=page, page_size=page_size),
+    )
 
 
 def get_organization(db: Session, organization_id: uuid.UUID) -> Organization:
