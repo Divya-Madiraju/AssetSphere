@@ -3,7 +3,13 @@
 from sqlalchemy import Integer, String, create_engine, select
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
-from app.core.pagination import PageParams, PaginatedResponse, compute_pages, paginate_scalars
+from app.core.pagination import (
+    PageParams,
+    PaginatedResponse,
+    compute_pages,
+    paginate_model,
+    paginate_scalars,
+)
 from app.schemas.common import MessageResponse
 
 
@@ -37,9 +43,12 @@ def test_paginate_scalars_returns_slice_and_total() -> None:
         db.commit()
 
         stmt = select(_Item).order_by(_Item.id.asc())
-        items, total = paginate_scalars(db, stmt, page=2, page_size=5)
+        items, total = paginate_model(db, stmt, _Item, page=2, page_size=5)
         assert total == 15
         assert [item.id for item in items] == [6, 7, 8, 9, 10]
+        raw_items, raw_total = paginate_scalars(db, stmt, page=1, page_size=3)
+        assert raw_total == 15
+        assert len(raw_items) == 3
 
         envelope = PaginatedResponse[str](
             items=[item.name for item in items],
