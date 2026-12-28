@@ -1,6 +1,7 @@
 """Shared pagination utilities and SQLAlchemy paginated query helper."""
 
 from math import ceil
+from typing import cast
 
 from pydantic import BaseModel, Field
 from sqlalchemy import Select, func, select
@@ -47,4 +48,4 @@ def paginate_scalars[T](
     total = int(db.execute(count_stmt).scalar_one() or 0)
     offset = (max(page, 1) - 1) * page_size
     rows = list(db.scalars(stmt.offset(offset).limit(page_size)).all())
-    return rows, total
+    return cast(list[T], rows), total
