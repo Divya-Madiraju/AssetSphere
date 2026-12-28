@@ -1,7 +1,7 @@
 """Shared pagination utilities and SQLAlchemy paginated query helper."""
 
 from math import ceil
-from typing import cast
+from typing import Any, cast
 
 from pydantic import BaseModel, Field
 from sqlalchemy import Select, func, select
@@ -37,15 +37,28 @@ def compute_pages(total: int, page_size: int) -> int:
     return ceil(total / max(page_size, 1))
 
 
-def paginate_scalars[T](
+def paginate_scalars(
     db: Session,
-    stmt: Select[tuple[T]],
+    stmt: Select[Any],
     page: int = 1,
     page_size: int = 20,
-) -> tuple[list[T], int]:
+) -> tuple[list[Any], int]:
     """Execute count query and return paginated ORM items alongside total count."""
     count_stmt = select(func.count()).select_from(stmt.order_by(None).subquery())
     total = int(db.execute(count_stmt).scalar_one() or 0)
     offset = (max(page, 1) - 1) * page_size
     rows = list(db.scalars(stmt.offset(offset).limit(page_size)).all())
+    return rows, total
+
+
+def paginate_model[T](
+    db: Session,
+    stmt: Select[Any],
+    _model: type[T],
+    *,
+    page: int = 1,
+    page_size: int = 20,
+) -> tuple[list[T], int]:
+    """Typed wrapper around paginate_scalars compatible across SQLAlchemy 2.0 releases."""
+    rows, total = paginate_scalars(db, stmt, page=page, page_size=page_size)
     return cast(list[T], rows), total
