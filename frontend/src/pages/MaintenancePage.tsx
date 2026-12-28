@@ -94,11 +94,11 @@ export function MaintenancePage() {
     setError(null);
     setNotice(null);
     try {
-      const res = await api.post<{ work_orders_created: number; reminders_sent: number }>(
+      const res = await api.post<{ created_work_orders: number; reminders_sent: number }>(
         "/maintenance/schedules/run-automation?horizon_days=7"
       );
       setNotice(
-        `Automation complete: created ${res.work_orders_created} work order(s), sent ${res.reminders_sent} reminder(s).`
+        `Automation complete: created ${res.created_work_orders} work order(s), sent ${res.reminders_sent} reminder(s).`
       );
       await loadData();
     } catch (err) {

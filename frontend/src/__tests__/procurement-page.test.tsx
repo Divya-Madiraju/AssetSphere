@@ -73,25 +73,19 @@ describe("ProcurementPage", () => {
         };
       }
       if (path === "/procurement/budgets") {
-        return {
-          items: [
-            {
-              id: "b1",
-              fiscal_year: 2026,
-              department_id: null,
-              name: "Engineering CapEx",
-              allocated_amount: "100000.00",
-              committed_amount: "8500.00",
-              spent_amount: "20000.00",
-              remaining_amount: "71500.00",
-              currency: "USD",
-            },
-          ],
-          total: 1,
-          page: 1,
-          page_size: 50,
-          pages: 1,
-        };
+        return [
+          {
+            id: "b1",
+            fiscal_year: 2026,
+            department_id: null,
+            name: "Engineering CapEx",
+            allocated_amount: "100000.00",
+            committed_amount: "8500.00",
+            spent_amount: "20000.00",
+            remaining_amount: "71500.00",
+            currency: "USD",
+          },
+        ];
       }
       return { items: [], total: 0, page: 1, page_size: 50, pages: 1 };
     });
