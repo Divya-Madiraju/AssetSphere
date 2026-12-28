@@ -140,3 +140,18 @@ jobs:
         if: steps.check.outputs.exists == 'true'
         working-directory: frontend
         run: npm run build
+
+  docker-ci:
+    name: Docker Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Docker Compose configuration
+        run: docker compose config -q
+
+      - name: Build backend and frontend container images
+        run: |
+          docker build -t assetsphere-backend:ci ./backend
+          docker build -t assetsphere-frontend:ci --build-arg VITE_API_BASE_URL=/api/v1 ./frontend
