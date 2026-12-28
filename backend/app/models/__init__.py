@@ -7,6 +7,15 @@ from app.models.file_attachment import FileAttachment
 from app.models.finance import AssetDisposal, DepreciationEntry
 from app.models.maintenance import MaintenanceLog, MaintenanceSchedule, WorkOrder
 from app.models.organization import Organization
+from app.models.procurement import (
+    GoodsReceipt,
+    ProcurementBudget,
+    PurchaseOrder,
+    PurchaseOrderItem,
+    PurchaseRequisition,
+    RequisitionItem,
+    Vendor,
+)
 from app.models.structure import AssetCategory, Department, Location
 from app.models.user import DashboardPreference, RefreshToken, User
 
@@ -22,16 +31,23 @@ __all__ = [
     "Department",
     "DepreciationEntry",
     "FileAttachment",
+    "GoodsReceipt",
     "Location",
     "MaintenanceLog",
     "MaintenanceSchedule",
     "Notification",
     "Organization",
+    "ProcurementBudget",
+    "PurchaseOrder",
+    "PurchaseOrderItem",
+    "PurchaseRequisition",
     "RefreshToken",
+    "RequisitionItem",
     "TenantMixin",
     "TimestampMixin",
     "UUIDMixin",
     "User",
+    "Vendor",
     "WorkOrder",
     "utc_now",
 ]
