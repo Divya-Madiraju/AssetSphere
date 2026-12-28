@@ -5,6 +5,13 @@ from app.models.audit import AuditLog, Notification
 from app.models.base import TenantMixin, TimestampMixin, UUIDMixin, utc_now
 from app.models.file_attachment import FileAttachment
 from app.models.finance import AssetDisposal, DepreciationEntry
+from app.models.inspection import (
+    CorrectiveAction,
+    Inspection,
+    InspectionResult,
+    InspectionTemplate,
+    InspectionTemplateItem,
+)
 from app.models.maintenance import MaintenanceLog, MaintenanceSchedule, WorkOrder
 from app.models.organization import Organization
 from app.models.procurement import (
@@ -18,6 +25,7 @@ from app.models.procurement import (
 )
 from app.models.structure import AssetCategory, Department, Location
 from app.models.user import DashboardPreference, RefreshToken, User
+from app.models.warranty import VendorContract, Warranty, WarrantyClaim
 
 __all__ = [
     "Asset",
@@ -27,11 +35,16 @@ __all__ = [
     "AssetLifecycleEvent",
     "AssetTransfer",
     "AuditLog",
+    "CorrectiveAction",
     "DashboardPreference",
     "Department",
     "DepreciationEntry",
     "FileAttachment",
     "GoodsReceipt",
+    "Inspection",
+    "InspectionResult",
+    "InspectionTemplate",
+    "InspectionTemplateItem",
     "Location",
     "MaintenanceLog",
     "MaintenanceSchedule",
@@ -48,6 +61,9 @@ __all__ = [
     "UUIDMixin",
     "User",
     "Vendor",
+    "VendorContract",
+    "Warranty",
+    "WarrantyClaim",
     "WorkOrder",
     "utc_now",
 ]
