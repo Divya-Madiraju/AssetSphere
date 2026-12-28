@@ -3,6 +3,7 @@
 from fastapi import APIRouter
 
 from app.api.v1 import (
+    analytics,
     asset_codes,
     assets,
     audit,
@@ -13,6 +14,9 @@ from app.api.v1 import (
     maintenance,
     notifications,
     organizations,
+    procurement,
+    reports,
+    search,
     structure,
     users,
 )
@@ -26,7 +30,11 @@ api_router.include_router(structure.router)
 api_router.include_router(assets.router)
 api_router.include_router(asset_codes.router)
 api_router.include_router(maintenance.router)
+api_router.include_router(procurement.router)
 api_router.include_router(finance.router)
+api_router.include_router(analytics.router)
+api_router.include_router(reports.router)
+api_router.include_router(search.router)
 api_router.include_router(audit.router)
 api_router.include_router(notifications.router)
 api_router.include_router(files.router)
