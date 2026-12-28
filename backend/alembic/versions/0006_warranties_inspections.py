@@ -296,7 +296,7 @@ def upgrade() -> None:
         sa.ForeignKeyConstraint(
             ["template_item_id"],
             ["inspection_template_items.id"],
-            name="fk_inspection_results_template_item_id_inspection_template_items",
+            name="fk_insp_results_tpl_item_id",
             ondelete="CASCADE",
         ),
         sa.PrimaryKeyConstraint("id", name="pk_inspection_results"),
