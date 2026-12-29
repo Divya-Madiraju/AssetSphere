@@ -15,6 +15,7 @@ describe("UI primitives", () => {
 
     expect(screen.getByText("Portfolio")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Saving" })).toBeDisabled();
+    expect(screen.getByLabelText("Asset Name")).toBeInTheDocument();
     expect(screen.getByText("Active")).toBeInTheDocument();
     expect(screen.getByText("Required")).toBeInTheDocument();
     expect(screen.getByText("$250,000")).toBeInTheDocument();
