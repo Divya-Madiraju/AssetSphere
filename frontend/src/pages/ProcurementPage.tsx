@@ -60,10 +60,9 @@ export function ProcurementPage() {
           page_size: 50,
         }),
         api.get<PaginatedResponse<Vendor>>("/procurement/vendors", { page: 1, page_size: 100 }),
-        api.get<PaginatedResponse<ProcurementBudget>>("/procurement/budgets", {
-          page: 1,
-          page_size: 50,
-        }),
+        api.get<ProcurementBudget[] | PaginatedResponse<ProcurementBudget>>(
+          "/procurement/budgets"
+        ),
         can("structure:read")
           ? api
               .get<PaginatedResponse<AssetCategory>>("/categories", { page: 1, page_size: 100 })
@@ -86,7 +85,7 @@ export function ProcurementPage() {
       setRequisitions(reqRes.items);
       setPurchaseOrders(poRes.items);
       setVendors(vendRes.items);
-      setBudgets(budRes.items);
+      setBudgets(Array.isArray(budRes) ? budRes : budRes.items);
       setCategories(cats);
       setDepartments(depts);
       setLocations(locs);
@@ -235,15 +234,17 @@ export function ProcurementPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {can("finance:write") && (
+            <Button type="button" variant="secondary" onClick={() => setModal("budget")}>
+              <DollarSign className="h-4 w-4" />
+              Allocate Budget
+            </Button>
+          )}
           {can("procurement:write") && (
             <>
               <Button type="button" variant="secondary" onClick={() => setModal("vendor")}>
                 <Building2 className="h-4 w-4" />
                 Add Vendor
-              </Button>
-              <Button type="button" variant="secondary" onClick={() => setModal("budget")}>
-                <DollarSign className="h-4 w-4" />
-                Allocate Budget
               </Button>
               <Button type="button" variant="secondary" onClick={() => setModal("po")}>
                 <ShoppingCart className="h-4 w-4" />

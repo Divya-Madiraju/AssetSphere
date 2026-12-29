@@ -181,7 +181,7 @@ export function InspectionsPage() {
       header: "Advance",
       align: "right",
       render: (c) =>
-        can("inspections:execute") && c.status !== "verified" ? (
+        can("inspections:write") && c.status !== "verified" ? (
           <Button
             type="button"
             size="sm"
