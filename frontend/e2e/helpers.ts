@@ -14,3 +14,9 @@ export async function loginAs(
   await expect(page).toHaveURL(/\/dashboard/);
   await expect(page.getByText("Enterprise Command Center")).toBeVisible();
 }
+
+export async function signOut(page: Page) {
+  await page.getByRole("button", { name: /sign out/i }).click();
+  await expect(page).toHaveURL(/\/login/);
+  await expect(page.getByLabel("Work Email")).toBeVisible();
+}
