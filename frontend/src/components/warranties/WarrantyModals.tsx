@@ -33,7 +33,7 @@ export function WarrantyFormModal({
 
   useEffect(() => {
     if (!open) return;
-    setAssetId(assets[0]?.id ?? "");
+    setAssetId("");
     setVendorId("");
     setProviderName("");
     setWarrantyType("manufacturer");
@@ -45,7 +45,11 @@ export function WarrantyFormModal({
     setEndDate(nextYear.toISOString().slice(0, 10));
     setCoverage("");
     setError(null);
-  }, [assets, open]);
+  }, [open]);
+
+  useEffect(() => {
+    if (open && !assetId && assets[0]?.id) setAssetId(assets[0].id);
+  }, [assetId, assets, open]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -193,13 +197,17 @@ export function ContractFormModal({
 
   useEffect(() => {
     if (!open) return;
-    setVendorId(vendors[0]?.id ?? "");
+    setVendorId("");
     setTitle("");
     const ny = new Date();
     ny.setFullYear(ny.getFullYear() + 1);
     setEndDate(ny.toISOString().slice(0, 10));
     setError(null);
-  }, [open, vendors]);
+  }, [open]);
+
+  useEffect(() => {
+    if (open && !vendorId && vendors[0]?.id) setVendorId(vendors[0].id);
+  }, [open, vendorId, vendors]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -430,10 +438,14 @@ export function ClaimFormModal({
 
   useEffect(() => {
     if (!open) return;
-    setWarrantyId(warranties[0]?.id ?? "");
+    setWarrantyId("");
     setIssue("");
     setError(null);
-  }, [open, warranties]);
+  }, [open]);
+
+  useEffect(() => {
+    if (open && !warrantyId && warranties[0]?.id) setWarrantyId(warranties[0].id);
+  }, [open, warranties, warrantyId]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();

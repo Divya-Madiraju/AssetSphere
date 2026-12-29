@@ -112,4 +112,25 @@ describe("Maintenance modals", () => {
       );
     });
   });
+
+  it("preserves user-typed work order fields when asset lookups load asynchronously", () => {
+    const { rerender } = render(
+      <CreateWorkOrderModal open onClose={vi.fn()} assets={[]} technicians={[]} onCreated={vi.fn()} />
+    );
+
+    const input = screen.getByLabelText("Work Order Title") as HTMLInputElement;
+    fireEvent.change(input, { target: { value: "Keep this title" } });
+
+    rerender(
+      <CreateWorkOrderModal
+        open
+        onClose={vi.fn()}
+        assets={[{ id: "ast-9", asset_tag: "AST-9", name: "Pump" } as never]}
+        technicians={[]}
+        onCreated={vi.fn()}
+      />
+    );
+
+    expect(screen.getByLabelText("Work Order Title")).toHaveValue("Keep this title");
+  });
 });

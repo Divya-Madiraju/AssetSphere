@@ -225,11 +225,16 @@ export function ScheduleInspectionModal({
 
   useEffect(() => {
     if (!open) return;
-    setAssetId(assets[0]?.id ?? "");
-    setTemplateId(templates[0]?.id ?? "");
+    setAssetId("");
+    setTemplateId("");
     setInspectorId("");
     setError(null);
-  }, [assets, open, templates]);
+  }, [open]);
+
+  useEffect(() => {
+    if (open && !assetId && assets[0]?.id) setAssetId(assets[0].id);
+    if (open && !templateId && templates[0]?.id) setTemplateId(templates[0].id);
+  }, [assetId, assets, open, templateId, templates]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();

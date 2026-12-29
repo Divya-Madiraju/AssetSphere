@@ -44,9 +44,9 @@ export function CreatePurchaseOrderModal({
 
   useEffect(() => {
     if (!open) return;
-    setVendorId(vendors[0]?.id ?? "");
+    setVendorId("");
     setRequisitionId("");
-    setBudgetId(budgets[0]?.id ?? "");
+    setBudgetId("");
     setOrderDate(new Date().toISOString().slice(0, 10));
     setExpectedDate("");
     setItemName("");
@@ -54,7 +54,12 @@ export function CreatePurchaseOrderModal({
     setUnitPrice("1000.00");
     setNotes("");
     setError(null);
-  }, [budgets, open, vendors]);
+  }, [open]);
+
+  useEffect(() => {
+    if (open && !vendorId && vendors[0]?.id) setVendorId(vendors[0].id);
+    if (open && !budgetId && budgets[0]?.id) setBudgetId(budgets[0].id);
+  }, [budgetId, budgets, open, vendorId, vendors]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -233,8 +238,8 @@ export function GoodsReceiptModal({
 
   useEffect(() => {
     if (!open || !po) return;
-    setLocationId(locations[0]?.id ?? "");
-    setDepartmentId(departments[0]?.id ?? "");
+    setLocationId("");
+    setDepartmentId("");
     setCommissionAssets(true);
     const initialQty: Record<string, string> = {};
     for (const item of po.items) {
@@ -244,7 +249,12 @@ export function GoodsReceiptModal({
     setQuantities(initialQty);
     setNotes("");
     setError(null);
-  }, [departments, locations, open, po]);
+  }, [open, po]);
+
+  useEffect(() => {
+    if (open && !locationId && locations[0]?.id) setLocationId(locations[0].id);
+    if (open && !departmentId && departments[0]?.id) setDepartmentId(departments[0].id);
+  }, [departmentId, departments, locationId, locations, open]);
 
   if (!po) return null;
 
