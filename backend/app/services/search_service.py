@@ -37,6 +37,7 @@ def search_tenant_entities(
                 | Asset.asset_tag.ilike(pattern)
                 | Asset.serial_number.ilike(pattern),
             )
+            .order_by(Asset.asset_tag.asc())
             .limit(per_type)
         ).all()
     )
@@ -58,6 +59,7 @@ def search_tenant_entities(
                 WorkOrder.organization_id == organization_id,
                 WorkOrder.work_order_number.ilike(pattern) | WorkOrder.title.ilike(pattern),
             )
+            .order_by(WorkOrder.work_order_number.asc())
             .limit(per_type)
         ).all()
     )
@@ -79,6 +81,7 @@ def search_tenant_entities(
                 Vendor.organization_id == organization_id,
                 Vendor.name.ilike(pattern) | Vendor.code.ilike(pattern),
             )
+            .order_by(Vendor.code.asc())
             .limit(per_type)
         ).all()
     )
@@ -100,6 +103,7 @@ def search_tenant_entities(
                 PurchaseOrder.organization_id == organization_id,
                 PurchaseOrder.po_number.ilike(pattern),
             )
+            .order_by(PurchaseOrder.po_number.asc())
             .limit(per_type)
         ).all()
     )
@@ -121,6 +125,7 @@ def search_tenant_entities(
                 Department.organization_id == organization_id,
                 Department.name.ilike(pattern) | Department.code.ilike(pattern),
             )
+            .order_by(Department.code.asc())
             .limit(3)
         ).all()
     )
@@ -142,6 +147,7 @@ def search_tenant_entities(
                 Location.organization_id == organization_id,
                 Location.name.ilike(pattern) | Location.code.ilike(pattern),
             )
+            .order_by(Location.code.asc())
             .limit(3)
         ).all()
     )

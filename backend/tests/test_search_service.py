@@ -61,3 +61,29 @@ def test_global_search_isolates_tenants_and_finds_multiple_entities(db_session: 
     assert any("ALPHA-V" in t for t in titles)
     assert any("PO-ALPHA-01" in t for t in titles)
     assert not any("SECRET" in t for t in titles)
+
+
+def test_global_search_returns_assets_ordered_deterministically_by_tag(db_session: Session) -> None:
+    """Global search orders matching assets ascending by asset_tag rather than UUID order."""
+    org = Organization(name="Ordered Search Org", slug="ordered-search-org")
+    db_session.add(org)
+    db_session.flush()
+
+    tags = ["AST-ORD-0004", "AST-ORD-0001", "AST-ORD-0003", "AST-ORD-0002", "AST-ORD-0005"]
+    for idx, tag in enumerate(tags):
+        db_session.add(
+            Asset(
+                organization_id=org.id,
+                asset_tag=tag,
+                name=f"Ordered Device {idx}",
+                purchase_cost=Decimal("1000.00"),
+                current_book_value=Decimal("1000.00"),
+                qr_payload=f"assetsphere://asset/{tag}",
+                barcode_value=tag,
+            )
+        )
+    db_session.commit()
+
+    res = search_tenant_entities(db_session, organization_id=org.id, query="AST-ORD-", limit=15)
+    returned_tags = [hit.title.split(" — ")[0] for hit in res.results if hit.entity_type == "asset"]
+    assert returned_tags == ["AST-ORD-0001", "AST-ORD-0002", "AST-ORD-0003"]
