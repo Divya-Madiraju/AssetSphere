@@ -1,9 +1,10 @@
-import type {
-  ButtonHTMLAttributes,
-  InputHTMLAttributes,
-  ReactNode,
-  SelectHTMLAttributes,
-  TextareaHTMLAttributes,
+import {
+  useId,
+  type ButtonHTMLAttributes,
+  type InputHTMLAttributes,
+  type ReactNode,
+  type SelectHTMLAttributes,
+  type TextareaHTMLAttributes,
 } from "react";
 
 export type ButtonVariant = "primary" | "secondary" | "danger" | "ghost";
@@ -128,7 +129,8 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 }
 
 export function Input({ label, error, id, className = "", ...props }: InputProps) {
-  const inputId = id || props.name;
+  const autoId = useId();
+  const inputId = id || props.name || autoId;
   return (
     <div className="space-y-1">
       {label && (
@@ -155,7 +157,8 @@ interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
 }
 
 export function Select({ label, error, id, className = "", children, ...props }: SelectProps) {
-  const selectId = id || props.name;
+  const autoId = useId();
+  const selectId = id || props.name || autoId;
   return (
     <div className="space-y-1">
       {label && (
@@ -184,7 +187,8 @@ interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
 }
 
 export function Textarea({ label, error, id, className = "", ...props }: TextareaProps) {
-  const areaId = id || props.name;
+  const autoId = useId();
+  const areaId = id || props.name || autoId;
   return (
     <div className="space-y-1">
       {label && (
