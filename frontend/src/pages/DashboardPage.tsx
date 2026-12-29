@@ -16,7 +16,7 @@ import {
   StatusDistributionChart,
 } from "../components/dashboard/DashboardCharts";
 import {
-  DEFAULT_DASHBOARD_WIDGETS,
+  normalizeWidgetIds,
   WidgetCustomizerModal,
 } from "../components/dashboard/WidgetCustomizerModal";
 import { Alert, Skeleton } from "../components/ui/feedback";
@@ -53,7 +53,7 @@ export function DashboardPage() {
   const [warrantySummary, setWarrantySummary] = useState<WarrantySummary | null>(null);
   const [inspectionCompliance, setInspectionCompliance] =
     useState<InspectionCompliance | null>(null);
-  const [activeWidgets, setActiveWidgets] = useState<string[]>(DEFAULT_DASHBOARD_WIDGETS);
+  const [activeWidgets, setActiveWidgets] = useState<string[]>(normalizeWidgetIds());
   const [customizerOpen, setCustomizerOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -83,9 +83,7 @@ export function DashboardPage() {
       setWarrantySummary(warRes);
       setInspectionCompliance(inspRes);
       const savedWidgets = prefRes?.layout_config?.widgets;
-      if (savedWidgets && savedWidgets.length > 0) {
-        setActiveWidgets(savedWidgets);
-      }
+      setActiveWidgets(normalizeWidgetIds(savedWidgets));
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Failed to load dashboard overview.");
     } finally {

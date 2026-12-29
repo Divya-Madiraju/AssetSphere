@@ -6,7 +6,10 @@ import {
   MonthlyTrendsChart,
   StatusDistributionChart,
 } from "../components/dashboard/DashboardCharts";
-import { WidgetCustomizerModal } from "../components/dashboard/WidgetCustomizerModal";
+import {
+  normalizeWidgetIds,
+  WidgetCustomizerModal,
+} from "../components/dashboard/WidgetCustomizerModal";
 import * as apiModule from "../lib/api";
 
 beforeAll(() => {
@@ -79,6 +82,11 @@ describe("Dashboard widgets and charts", () => {
         />
       </div>
     );
+
+    expect(normalizeWidgetIds(["kpi_summary", "depreciation_trend"])).toEqual([
+      "kpi_cards",
+      "monthly_trends",
+    ]);
 
     expect(screen.getByText("Monthly Financial & Operational Spend")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Asset Value by Category" })).toBeInTheDocument();

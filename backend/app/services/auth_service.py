@@ -142,12 +142,12 @@ def register_organization_and_admin(
         user_id=user.id,
         layout_config={
             "widgets": [
-                "kpi_summary",
-                "asset_status_distribution",
-                "depreciation_trend",
-                "maintenance_expenditure",
-                "warranty_expirations",
-                "procurement_spend",
+                "kpi_cards",
+                "monthly_trends",
+                "category_breakdown",
+                "status_distribution",
+                "maintenance_health",
+                "warranty_alerts",
             ]
         },
         default_theme="light",
