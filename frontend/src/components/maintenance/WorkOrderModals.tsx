@@ -41,7 +41,7 @@ export function CreateWorkOrderModal({
 
   useEffect(() => {
     if (!open) return;
-    setAssetId(assets[0]?.id ?? "");
+    setAssetId("");
     setTitle("");
     setMaintenanceType("corrective");
     setPriority("medium");
@@ -50,7 +50,13 @@ export function CreateWorkOrderModal({
     setDueDate("");
     setDescription("");
     setError(null);
-  }, [assets, open]);
+  }, [open]);
+
+  useEffect(() => {
+    if (open && !assetId && assets[0]?.id) {
+      setAssetId(assets[0].id);
+    }
+  }, [assetId, assets, open]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();

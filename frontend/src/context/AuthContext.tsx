@@ -84,15 +84,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(async () => {
     const refreshToken = getRefreshToken();
+    const revokePromise = getAccessToken()
+      ? api.post("/auth/logout", { refresh_token: refreshToken })
+      : Promise.resolve();
+    clearAuthTokens();
+    setUser(null);
     try {
-      if (getAccessToken()) {
-        await api.post("/auth/logout", { refresh_token: refreshToken });
-      }
+      await revokePromise;
     } catch {
       // Ignore network errors on logout cleanup
-    } finally {
-      clearAuthTokens();
-      setUser(null);
     }
   }, []);
 

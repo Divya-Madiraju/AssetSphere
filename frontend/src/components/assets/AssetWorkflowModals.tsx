@@ -33,12 +33,16 @@ export function AssetCheckoutModal({
 
   useEffect(() => {
     if (!open) return;
-    setUserId(users[0]?.id ?? "");
+    setUserId("");
     setDueDate("");
     setCondition(asset.condition);
     setNotes("");
     setError(null);
-  }, [asset.condition, open, users]);
+  }, [asset.condition, open]);
+
+  useEffect(() => {
+    if (open && !userId && users[0]?.id) setUserId(users[0].id);
+  }, [open, userId, users]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();

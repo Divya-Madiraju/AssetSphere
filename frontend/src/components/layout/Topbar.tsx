@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Building2, LogOut, Menu, Moon, Search, Sun } from "lucide-react";
 
 import { useAuth } from "../../context/AuthContext";
@@ -14,6 +15,7 @@ export function Topbar({
   onOpenMobile: () => void;
   onOpenSearch: () => void;
 }) {
+  const navigate = useNavigate();
   const { user, can, logout, switchOrganization } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const [orgs, setOrgs] = useState<Organization[]>([]);
@@ -91,7 +93,10 @@ export function Topbar({
 
         <button
           type="button"
-          onClick={() => void logout()}
+          onClick={() => {
+            navigate("/login", { replace: true, state: null });
+            void logout();
+          }}
           aria-label="Sign out"
           className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
         >

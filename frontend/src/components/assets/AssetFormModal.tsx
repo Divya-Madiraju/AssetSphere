@@ -74,7 +74,7 @@ export function AssetFormModal({
       setName("");
       setAssetTag("");
       setSerialNumber("");
-      setCategoryId(categories[0]?.id ?? "");
+      setCategoryId("");
       setDepartmentId("");
       setLocationId("");
       setManufacturer("");
@@ -88,7 +88,13 @@ export function AssetFormModal({
       setDepreciationMethod("straight_line");
       setDescription("");
     }
-  }, [categories, initialAsset, open]);
+  }, [initialAsset, open]);
+
+  useEffect(() => {
+    if (open && !initialAsset && !categoryId && categories[0]?.id) {
+      setCategoryId(categories[0].id);
+    }
+  }, [categories, categoryId, initialAsset, open]);
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();

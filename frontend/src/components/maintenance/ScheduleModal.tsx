@@ -30,7 +30,7 @@ export function ScheduleModal({
 
   useEffect(() => {
     if (!open) return;
-    setAssetId(assets[0]?.id ?? "");
+    setAssetId("");
     setTitle("");
     setIntervalDays("90");
     setNextDueDate(new Date().toISOString().slice(0, 10));
@@ -38,7 +38,13 @@ export function ScheduleModal({
     setEstimatedCost("250.00");
     setInstructions("");
     setError(null);
-  }, [assets, open]);
+  }, [open]);
+
+  useEffect(() => {
+    if (open && !assetId && assets[0]?.id) {
+      setAssetId(assets[0].id);
+    }
+  }, [assetId, assets, open]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();

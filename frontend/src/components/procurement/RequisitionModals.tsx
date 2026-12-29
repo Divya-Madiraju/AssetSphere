@@ -51,20 +51,36 @@ export function CreateRequisitionModal({
     if (!open) return;
     setTitle("");
     setDepartmentId("");
-    setBudgetId(budgets[0]?.id ?? "");
+    setBudgetId("");
     setPriority("medium");
     setNeededByDate("");
     setJustification("");
     setLines([
       {
-        category_id: categories[0]?.id ?? "",
+        category_id: "",
         item_name: "",
         quantity: "1",
         unit_price: "500.00",
       },
     ]);
     setError(null);
-  }, [budgets, categories, open]);
+  }, [open]);
+
+  useEffect(() => {
+    if (open && !budgetId && budgets[0]?.id) {
+      setBudgetId(budgets[0].id);
+    }
+  }, [budgetId, budgets, open]);
+
+  useEffect(() => {
+    if (open && categories[0]?.id) {
+      setLines((prev) =>
+        prev.map((row, idx) =>
+          idx === 0 && !row.category_id ? { ...row, category_id: categories[0].id } : row
+        )
+      );
+    }
+  }, [categories, open]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
