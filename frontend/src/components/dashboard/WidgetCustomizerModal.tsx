@@ -47,6 +47,28 @@ export const DASHBOARD_WIDGET_DEFS: DashboardWidgetDef[] = [
 
 export const DEFAULT_DASHBOARD_WIDGETS = DASHBOARD_WIDGET_DEFS.map((w) => w.id);
 
+const LEGACY_WIDGET_ALIASES: Record<string, string> = {
+  kpi_summary: "kpi_cards",
+  depreciation_trend: "monthly_trends",
+  procurement_spend: "category_breakdown",
+  asset_status_distribution: "status_distribution",
+  maintenance_expenditure: "maintenance_health",
+  warranty_expirations: "warranty_alerts",
+};
+
+export function normalizeWidgetIds(raw?: string[]): string[] {
+  if (!raw || raw.length === 0) return DEFAULT_DASHBOARD_WIDGETS;
+  const known = new Set(DEFAULT_DASHBOARD_WIDGETS);
+  const resolved: string[] = [];
+  for (const id of raw) {
+    const mapped = LEGACY_WIDGET_ALIASES[id] ?? id;
+    if (known.has(mapped) && !resolved.includes(mapped)) {
+      resolved.push(mapped);
+    }
+  }
+  return resolved.length > 0 ? resolved : DEFAULT_DASHBOARD_WIDGETS;
+}
+
 export function WidgetCustomizerModal({
   open,
   onClose,

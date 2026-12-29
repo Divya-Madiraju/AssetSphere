@@ -97,12 +97,12 @@ def seed_enterprise_data(db: Session) -> dict[str, int]:
                 user_id=u.id,
                 layout_config={
                     "widgets": [
-                        "kpi_summary",
-                        "asset_status_distribution",
-                        "depreciation_trend",
-                        "maintenance_expenditure",
-                        "warranty_expirations",
-                        "procurement_spend",
+                        "kpi_cards",
+                        "monthly_trends",
+                        "category_breakdown",
+                        "status_distribution",
+                        "maintenance_health",
+                        "warranty_alerts",
                     ]
                 },
                 default_theme="light",
